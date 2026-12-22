@@ -10,9 +10,9 @@ Kelompok 4
 | --- | --- | --- |
 | 1 | 20230140063 | Auliya Fikri Rahmadani |
 | 2 | ISI_NIM | Tri Wulan Lestari |
-| 3 | ISI_NIM | R. Muhammad Fakhri Wirdiyan |
-| 4 | ISI_NIM | Muhammad Abdullah Faqih |
-| 5 | ISI_NIM | Gibran Fathoni Belva |
+| 3 | 20230140064 | R. Muhammad Fakhri Wirdiyan |
+| 4 | 20230140229 | Muhammad Abdullah Faqih |
+| 5 | 20230140174 | Gibran Fathoni Belva |
 | 6 | ISI_NIM | Rama Sandhy Muhammad |
 
 ## Deskripsi singkat
