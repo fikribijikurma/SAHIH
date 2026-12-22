@@ -1,0 +1,221 @@
+/* Widen the active stage. On phones show one with a switch and neighboring counts. */
+.ts-handover {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  --space: clamp(.875rem, 2.45vw, 2.5rem);
+  padding: var(--space) clamp(.5rem, 50% - 9rem, var(--space));
+  gap: 1.15rem var(--space);
+  align-items: start;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "title tools"
+    "work work"
+    "scope actions";
+}
+.ts-handover > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+.ts-handover :where(label, button, input, select, textarea) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+:where(.ts-handover :is(img, video, svg, canvas)) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+.ts-handover > .title {
+  grid-area: title;
+  font-weight: 610;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  font-size: clamp(1.25rem, 1rem + .65vw, 1.8rem);
+  align-self: center;
+}
+.ts-handover > .tools {
+  grid-area: tools;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1rem;
+  justify-content: end;
+}
+.ts-handover > .work {
+  grid-area: work;
+  display: flex;
+  align-items: start;
+  gap: var(--space);
+}
+.ts-handover > .scope {
+  grid-area: scope;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .65rem 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.ts-handover > .actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem 1rem;
+  justify-content: end;
+}
+.ts-handover > .work > * {
+  min-inline-size: 0;
+  flex: 1;
+}
+.ts-handover > .work > [data-current] {
+  flex: 1.55;
+}
+@media (max-width: 940px) {
+  .ts-handover {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto);
+    grid-template-areas:
+      "title"
+      "tools"
+      "work"
+      "scope"
+      "actions";
+    min-block-size: auto;
+  }
+  .ts-handover > .tools {
+    justify-content: start;
+    flex-direction: row;
+    align-items: center;
+  }
+  .ts-handover > .work {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+  }
+  .ts-handover > .actions {
+    justify-content: start;
+    flex-direction: row;
+    align-items: center;
+  }
+}
+.ts-handover {
+  font-family: "Figtree", system-ui, sans-serif;
+}
+.ts-handover > .title {
+  font-family: "Figtree", system-ui, sans-serif;
+  font-weight: 560;
+  letter-spacing: normal;
+}
+.ts-handover > .tools {
+  font-weight: 480;
+  letter-spacing: normal;
+}
+.ts-handover :where(button, input, select, textarea) {
+  font: inherit;
+}
+.ts-handover [hidden]:not([hidden="until-found"]) {
+  display: none;
+}
+.ts-handover > .actions > .ts-button {
+  --ts-fill: var(--button-color, var(--mark, var(--ink, #18191c)));
+  --ts-label: var(--button-text, var(--paper, #fff));
+  display: inline-block;
+  align-content: center;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: .5em 1em;
+  appearance: none;
+  border: 0;
+  border-radius: .48em;
+  color: var(--ts-label);
+  background: transparent;
+  text-decoration: none;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 590;
+  line-height: 1.28;
+  letter-spacing: normal;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ts-handover > .actions > .ts-button::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  background: var(--ts-fill);
+  border-radius: inherit;
+}
+.ts-handover > .actions > .ts-button:focus-visible {
+  outline: 2px solid #131416;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.ts-handover > .actions > .ts-button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: .65;
+  filter: grayscale(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ts-handover > .actions > .ts-button::before {
+    transition: transform 230ms cubic-bezier(.23,1,.32,1);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ts-handover > .actions > .ts-button:not(:disabled, [aria-disabled="true"]):hover::before {
+    transform: scale(1.025);
+  }
+}
+.ts-handover > .actions > .ts-button:not(:disabled, [aria-disabled="true"]):active::before {
+  transition-duration: 90ms;
+  transform: scale(.967);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-handover > .actions > .ts-button::before {
+    transition: none !important;
+  }
+}
+@media print {
+  .ts-handover > .actions > .ts-button {
+    color: black;
+    background: none;
+    border: 1px solid;
+  }
+  .ts-handover > .actions > .ts-button::before {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .ts-handover > .actions > .ts-button {
+    color: ButtonText;
+    border: 1px solid;
+    background: ButtonFace;
+    padding-inline: 1em;
+  }
+  .ts-handover > .actions > .ts-button::before {
+    display: none;
+  }
+  .ts-handover > .actions > .ts-button:focus-visible {
+    outline-color: Highlight;
+  }
+  .ts-handover > .actions > .ts-button:is(:disabled, [aria-disabled="true"]) {
+    color: GrayText;
+    opacity: 1;
+  }
+}
